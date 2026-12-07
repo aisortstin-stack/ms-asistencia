@@ -53,7 +53,7 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.GET, "/api/v1/asistencias/evento/**")
 						.hasAnyRole("ORGANIZADOR", "DOCENTE", "ADMINISTRADOR")
 						.requestMatchers(HttpMethod.GET, "/api/v1/asistencias/estudiante/**")
-						.hasAnyRole("ESTUDIANTE", "DOCENTE", "ORGANIZADOR", "ADMINISTRADOR")
+						.hasAnyRole("ESTUDIANTE", "DOCENTE", "INVITADO", "ORGANIZADOR", "ADMINISTRADOR")
 						.requestMatchers(HttpMethod.GET, "/api/v1/asistencias/**").authenticated().anyRequest()
 						.authenticated())
 				.addFilterBefore(new JwtAuthFilter(jwtService, validarSesion ? authClient : null),
